@@ -1,5 +1,6 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import Flight from '../components/flight/Flight.astro';
 
 const metadata = {
   title: 'About & contact',
@@ -8,9 +9,15 @@ const metadata = {
 ---
 
 <PageLayout metadata={metadata}>
+  <!-- The portrait you fly into, moved here from the home on 2026-11-22. Flight needs a [data-ask] root with a dock and chips
+       to frame the bust; here they are empty and sit at the bottom edge, so the bust uses the whole height. -->
+  <div class="about-face" data-ask data-state="landing">
+    <Flight />
+    <div class="ask-dock" aria-hidden="true"><div class="ask-chips"></div></div>
+  </div>
   <div class="about-page col">
     <article class="about-copy">
-      <h1>Bernat Sampera</h1>
+      <p class="label-mono">about</p>
       <p>I'm Bernat, an AI engineer. I build AI products and agents that run in production.</p>
       <p>Recently, most of my work has been around the context layer: how to structure information so an agent can find it, use it, and keep useful knowledge between sessions.</p>
       <p>The idea is to build maps of knowledge, with facts, procedures, and relationships between them. A tree is one way to organize this, but the structure is only part of the problem. There's also what to load for each task, what to keep after it, and when that information needs to change.</p>
@@ -32,7 +39,13 @@ const metadata = {
 </PageLayout>
 
 <style>
-  .about-page { padding-block: var(--space-8) 0; }
+  .about-face { position: relative; height: calc(100svh - var(--site-header-h)); min-height: 520px; }
+  .about-face .ask-dock { position: absolute; left: 0; right: 0; bottom: 0; height: 0; padding: 0; overflow: hidden; }
+  .about-face .ask-chips { height: 0; }
+  /* On a phone the bust needs the band the old home dock gave it, or the card lane finds no cells. */
+  @media (max-width: 809px) { .about-face .ask-dock { height: 170px; } .about-face .ask-chips { position: absolute; top: 0; } }
+  .about-page { padding-block: var(--space-9) 0; }
+  .about-copy .label-mono { margin-bottom: var(--space-5); }
   .about-copy { max-width: 680px; color: var(--color-graphite); }
   h1 { margin: 0 0 var(--space-7); font-size: var(--type-title); line-height: var(--leading-title); letter-spacing: var(--tracking-title); font-weight: var(--weight-medium); color: var(--color-ink); }
   p { margin: 0 0 var(--space-5); font-size: var(--type-lede); line-height: 28px; }

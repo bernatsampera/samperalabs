@@ -18,7 +18,7 @@
 .pcard-line { color: var(--color-slate); }
 .pcard-meta { margin-top: 2px; font-size: var(--type-small); line-height: var(--leading-small); color: var(--color-slate); }
 .pcard-go { position: absolute; right: 0; bottom: 2px; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--color-canvas); color: var(--color-ink); transition: background-color 200ms, color 200ms, transform 300ms var(--ease-out); }
-.pcard:hover .pcard-go { background: var(--color-ink); color: var(--color-paper); transform: translateX(2px); }
+.pcard:hover .pcard-go { background: var(--color-canvas); color: var(--color-ink); transform: translateX(2px); }
 .pcard .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* On the dark section */

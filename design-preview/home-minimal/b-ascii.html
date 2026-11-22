@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B: Text and ASCII</title><link rel="stylesheet" href="base.css">
+<style>
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .tool { display: flex; flex-direction: column; }
+  .tool pre { order: -1; margin: 0 0 18px; padding: 16px; height: 196px; background: var(--soft); border-radius: 6px;
+    font: 11.5px/1.5 var(--mono); color: var(--ink); overflow-x: auto; }
+  .tool pre .m { color: var(--meta); }
+  .tool pre .a { color: var(--accent); }
+  .tool p { font-size: 14px; }
+</style></head>
+<body>
+<div class="wide">
+  <div data-part="header"></div>
+
+  <section aria-label="Open source">
+    <h2 class="label">open source</h2>
+    <div class="grid3">
+      <div class="tool">
+        <h3>gcontext</h3>
+        <p>A handbook your coding agent reads at the start of each session. After a session it proposes changes. You accept or reject each one.</p>
+        <div class="links"><a href="#">github</a><a href="#">docs</a></div>
+<pre aria-hidden="true"><span class="m">your session</span>
+     │
+     ▼
+ proposal ──▶ <span class="a">you: yes / no</span>
+                  │
+                  ▼
+ handbook/ ◀──────┘
+     │
+     ▼
+<span class="m">next session reads it</span></pre>
+      </div>
+      <div class="tool">
+        <h3>show-context</h3>
+        <p>See what fills your Claude Code context window, and where each answer came from.</p>
+        <div class="links"><a href="https://github.com/bernatsampera/show-context">github</a><a href="#">npx show-context</a></div>
+<pre aria-hidden="true"><span class="m">one question on Express</span>
+
+tools   ████████████████  12.0k
+skills  ██████████░░░░░░   7.8k
+mcp     ████████░░░░░░░░   6.4k
+<span class="a">answer  ██░░░░░░░░░░░░░░   1.9k</span>
+
+<span class="m">33k tokens before the first read</span></pre>
+      </div>
+      <div class="tool">
+        <h3>context-health</h3>
+        <p>Run it in a project and see how its agent context is placed and used: one score and four questions.</p>
+        <div class="links"><a href="#">github</a><a href="#">demo</a></div>
+<pre aria-hidden="true"><span class="a">76</span><span class="m"> / 100   mixed</span>
+
+● finds what it needs?   2 missed
+● files close to start?  yes
+● had to tell it?        3 rules
+● start load lean?       2.9k tok
+
+<span class="m">1 fix ready: context-health fix</span></pre>
+      </div>
+    </div>
+  </section>
+  <div class="narrow">
+  <div data-part="ask"></div>
+  <div data-part="writing"></div>
+  <div data-part="footer"></div>
+  </div>
+</div>
+<script src="shared.js"></script>
+</body></html>

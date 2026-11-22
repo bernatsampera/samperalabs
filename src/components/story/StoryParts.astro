@@ -44,7 +44,7 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
   .part-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .part-count { font-size: var(--type-meta); line-height: var(--leading-meta); color: var(--color-slate); }
   .open { display: inline-flex; align-items: center; height: var(--control-h-sm); padding: 0 var(--space-4); border: var(--border-hairline); border-radius: 16px; font-size: var(--type-small); line-height: 18px; font-weight: var(--weight-medium); transition: background-color var(--dur-hover), color var(--dur-hover); }
-  .part:hover .open { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+  .part:hover .open { background: var(--color-canvas); border-color: #D6D3D1; color: var(--color-ink); }
   @media (max-width: 1199px) and (min-width: 810px) {
     .parts { gap: var(--space-3); }
     .part { padding: var(--space-4); }

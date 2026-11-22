@@ -101,8 +101,8 @@
 .ask .pill:active { transform: scale(.98); }
 .ask .pill.ghost { border-color: transparent; color: var(--ink-50); padding: 0 var(--s-3); }
 .ask .pill.ghost:hover { color: var(--ink); background: var(--ink-08); border-color: transparent; }
-.ask .pill.solid { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.ask .pill.solid:hover { background: var(--gray-800); }
+.ask .pill.solid { background: var(--paper); border-color: #D6D3D1; color: var(--ink); box-shadow: 0 1px 2px rgba(28, 25, 23, .05); }
+.ask .pill.solid:hover { background: var(--surface); border-color: #D6D3D1; }
 .ask .pill.big { height: 48px; padding: 0 var(--s-5); border-radius: 24px; }
 
 /* ---------- One answer: the question on the right, the answer on the left, like a chat ---------- */
@@ -217,3 +217,69 @@
 }
 
 @media(max-width: 809px) { .ask .ask-chips { flex-wrap: wrap; justify-content: center; overflow: visible; } }
+
+/* ---------- Inline layout (home since 2026-11-22): intro and projects, then the field in the page ----------
+   No fixed dock. A soft gray halo breathes behind the field so the eye lands there; on focus it grows and the
+   field lifts. Chips only appear after a question (related questions, start over). */
+.ask.inline { min-height: 0; display: block; }
+.ask.inline .ask-view { display: block; padding: 0; }
+.ask.inline .ask-intro { display: block; }
+.ask.inline[data-state="answer"] .ask-intro { display: none; }
+.ask.inline .ask-dock { position: relative; z-index: 1; max-width: 640px; margin: 96px auto 0; padding: 0; background: none; gap: var(--s-4); }
+.ask.inline[data-state="answer"] .ask-dock { margin-top: var(--s-6); }
+.ask.inline[data-state="landing"] .ask-chips { display: none; }
+.ask.inline .ask-hint { margin: 0; font: var(--w-regular) var(--type-meta)/var(--leading-meta) var(--font-mono); color: var(--ink-50); text-align: center; }
+.ask.inline .ask-explainer, .ask.inline[data-state="answer"] .ask-hint { display: none; }
+.ask.inline .ask-form { width: 100%; }
+.ask.inline .ask-dock::before {
+  content: ''; position: absolute; z-index: -1; left: -90px; right: -90px; top: -10px; bottom: -40px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(28, 25, 23, .11), rgba(28, 25, 23, 0)); filter: blur(18px);
+  animation: ask-halo 4.5s ease-in-out infinite; transition: opacity .3s, transform .3s;
+}
+.ask.inline[data-state="answer"] .ask-dock::before { display: none; }
+.ask.inline .ask-dock:focus-within::before { animation: none; opacity: 1; transform: scale(1.12); }
+.ask.inline .ask-input {
+  font-weight: var(--w-regular); border-color: #D6D3D1;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, .06), 0 10px 30px rgba(28, 25, 23, .08);
+  transition: border-color .25s, box-shadow .25s, transform .25s;
+}
+.ask.inline .ask-input::placeholder { color: var(--ink-body); }
+.ask.inline .ask-input:focus { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 1px 2px rgba(28, 25, 23, .08), 0 18px 44px rgba(28, 25, 23, .14); }
+.ask.inline .ask-input:focus ~ .ask-send { transform: translateY(-2px); }
+@keyframes ask-halo { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
+@media (max-width: 809px) {
+  .ask.inline .ask-dock { margin-top: 48px; padding: 0; }
+  .ask.inline .ask-dock::before { left: -20px; right: -20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask.inline .ask-dock::before { animation: none; opacity: .8; }
+  .ask.inline .ask-input:focus, .ask.inline .ask-input:focus ~ .ask-send { transform: none; }
+}
+
+/* The chat floats (2026-11-22): sticky to the bottom of the screen, in front of the projects, until it reaches
+   its own place under them. */
+.ask.inline[data-state="landing"] .ask-dock { position: sticky; bottom: 24px; z-index: 5; }
+/* The hint sits on its own small white label, so it reads over the cards. */
+.ask.inline[data-state="landing"] .ask-hint { align-self: center; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .94); box-shadow: 0 0 0 1px var(--ink-08); }
+.ask.inline[data-state="landing"] .ask-input { box-shadow: 0 1px 2px rgba(28, 25, 23, .08), 0 16px 40px rgba(28, 25, 23, .16); }
+@media (max-width: 809px) { .ask.inline[data-state="landing"] .ask-dock { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); } }
+
+/* More presence (2026-11-22): while floating, the chat sits in the lower part of the screen (20% up from the bottom).
+   A white fade rises above it, and from the chat down to the bottom of the screen the page is solid white, so no project shows under it. No panel, no blur. */
+.ask.inline[data-state="landing"] .ask-dock { bottom: max(24px, 20svh); max-width: 680px; }
+.ask.inline[data-state="landing"] .ask-dock::before {
+  display: block; left: -100vw; right: -100vw; top: -120px; bottom: calc(-1 * max(24px, 20svh) - 4px); filter: none; animation: none; transform: none; opacity: 1;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 96px);
+}
+.ask.inline[data-state="landing"] .ask-hint { padding: 0; background: none; box-shadow: none; color: var(--ink-body); }
+.ask.inline[data-state="landing"] { --field-h: 64px; }
+.ask.inline[data-state="landing"] .ask-input { font-size: 17px; padding-left: 26px; }
+.ask.inline[data-state="landing"] .ask-send { top: 10px; right: 10px; width: 44px; height: 44px; }
+.ask.inline[data-state="landing"] .ask-browse { top: 14px; right: 60px; }
+@media (max-width: 809px) {
+  .ask.inline[data-state="landing"] .ask-dock { bottom: max(16px, 14svh); }
+  .ask.inline[data-state="landing"] .ask-dock::before { top: -100px; bottom: calc(-1 * max(16px, 14svh) - 4px); }
+  .ask.inline[data-state="landing"] { --field-h: 56px; }
+  .ask.inline[data-state="landing"] .ask-send { top: 8px; right: 8px; width: 40px; height: 40px; }
+  .ask.inline[data-state="landing"] .ask-browse { top: 10px; right: 54px; }
+}

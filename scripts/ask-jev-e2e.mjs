@@ -20,7 +20,7 @@ const FAKE_KEY = 'e2e-fake-key-not-real';
 const DEV_PORT = 4398;
 const RATE_LIMIT = 60;
 const TIMEOUT_MS = 1500;
-const IDS = ['who', 'now', 'projects', 'maat', 'memory', 'gcontext', 'agents', 'principles', 'tools', 'work', 'articles', 'bjjgym', 'indoeuromap', 'contact', 'site'];
+const IDS = ['who', 'now', 'projects', 'maat', 'memory', 'gcontext', 'showcontext', 'contexthealth', 'agents', 'principles', 'tools', 'work', 'articles', 'bjjgym', 'indoeuromap', 'contact', 'site'];
 
 const results = [];
 const check = (name, pass, detail) => {
@@ -175,7 +175,7 @@ try {
 
   r = await jevDelta(() => ask('clear projects'));
   check('14. clear winner: shown "projects" from Jev', r.out.data?.outcome === 'shown' && r.out.data.experience?.id === 'projects' && r.out.data.source === 'jev' && r.calls === 1, r.out.data);
-  check('14. shown answer has its follow-ups (maat, gcontext, who)', JSON.stringify(r.out.data?.followUps?.map((f) => f.id)) === '["maat","gcontext","who"]', r.out.data?.followUps);
+  check('14. shown answer has its follow-ups (showcontext, contexthealth)', JSON.stringify(r.out.data?.followUps?.map((f) => f.id)) === '["showcontext","contexthealth"]', r.out.data?.followUps);
   r = await jevDelta(() => ask('  Clear   PROJECTS '));
   check('4. same question (case and spaces differ): from the cache, no Jev call', r.out.data?.source === 'cache' && r.out.data.experience?.id === 'projects' && r.calls === 0, r.out.data);
 
@@ -186,7 +186,7 @@ try {
 
   // ---------- Decision (13 to 16) ----------
   r = await jevDelta(() => ask('off topic weather'));
-  check('13. scope 0.04 (under 0.2): blocked, with the landing questions, even though "who" has 0.7', r.out.data?.outcome === 'blocked' && JSON.stringify(r.out.data.options?.map((o) => o.id)) === '["who","now","projects"]', r.out.data);
+  check('13. scope 0.04 (under 0.2): blocked, with the landing questions, even though "who" has 0.7', r.out.data?.outcome === 'blocked' && JSON.stringify(r.out.data.options?.map((o) => o.id)) === '["projects","principles","who"]', r.out.data);
   r = await jevDelta(() => ask('low scope clear'));
   check('13. scope 0.35 with a clear winner: shown (only a scope under 0.2 blocks a clear answer)', r.out.data?.outcome === 'shown' && r.out.data.experience?.id === 'projects', r.out.data);
   r = await jevDelta(() => ask('low scope close'));
@@ -203,7 +203,7 @@ try {
   // ---------- Jev response problems (9 to 12) ----------
   r = await jevDelta(() => ask('slow please'));
   check('9. slow Jev: unavailable (timeout), no retry, answered before Jev finished', r.out.data?.outcome === 'unavailable' && r.out.data.reason === 'timeout' && r.calls === 1 && r.out.data.ms < TIMEOUT_MS * 2, { data: r.out.data, calls: r.calls });
-  check('9. unavailable offers the landing questions', JSON.stringify(r.out.data?.options?.map((o) => o.id)) === '["who","now","projects"]', r.out.data?.options);
+  check('9. unavailable offers the landing questions', JSON.stringify(r.out.data?.options?.map((o) => o.id)) === '["projects","principles","who"]', r.out.data?.options);
   r = await jevDelta(() => ask('error five hundred'));
   check('10. HTTP 500: one retry (2 calls), then unavailable', r.out.data?.outcome === 'unavailable' && r.out.data.reason === 'http' && r.calls === 2, { data: r.out.data, calls: r.calls });
   r = await jevDelta(() => ask('retry then ok'));
@@ -222,7 +222,7 @@ try {
   const shapeOk = good.every((x) => x.path === '/v1/systemone' && x.auth === `Bearer ${FAKE_KEY}` && x.body.model === 'jev-latest'
     && x.body.questions?.scope?.type === 'noul' && x.body.questions?.experience?.type === 'choice'
     && JSON.stringify(Object.keys(x.body.questions.experience.criteria)) === JSON.stringify(IDS));
-  check('Jev request: /v1/systemone, bearer key, model, a scope (noul) and an experience (choice) question with all 15 ids', shapeOk && good.length > 0, good[0]?.body);
+  check('Jev request: /v1/systemone, bearer key, model, a scope (noul) and an experience (choice) question with all 17 ids', shapeOk && good.length > 0, good[0]?.body);
 
   // ---------- Umami events (21 to 26) ----------
   await ask(`long ${'y'.repeat(250)}`);

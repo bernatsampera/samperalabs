@@ -1,0 +1,59 @@
+/* Minimal home prototypes. Shared values. Reference: noahzender.com (one narrow column, Geist, stone ink, no images). */
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #1c1917;
+  --text: #44403c;
+  --meta: #78716c;
+  --rule: #e7e5e4;
+  --soft: #f5f5f4;
+  --accent: #1D5BFF;
+  --sans: 'Geist', system-ui, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font: 15px/1.6 var(--sans); }
+a { color: inherit; }
+.col { max-width: 640px; margin: 0 auto; padding: 0 16px; }
+.wide { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+
+header.top { display: flex; justify-content: space-between; align-items: baseline; padding: 56px 0 72px; }
+header.top .name { color: var(--ink); font-weight: 500; text-decoration: none; }
+header.top nav { display: flex; gap: 20px; font-size: 14px; }
+header.top nav a { color: var(--meta); text-decoration: none; }
+header.top nav a:hover { color: var(--ink); }
+
+h2.label { margin: 0 0 16px; font: 500 13px/1.4 var(--mono); color: var(--meta); text-transform: lowercase; }
+section + section { margin-top: 72px; }
+
+.tool h3 { margin: 0 0 4px; color: var(--ink); font-size: 15px; font-weight: 500; }
+.tool p { margin: 0; }
+.cmd { display: inline-block; margin-top: 10px; font: 13px/1.4 var(--mono); color: var(--ink); background: var(--soft); padding: 3px 8px; border-radius: 4px; }
+.links { margin-top: 8px; display: flex; gap: 14px; font: 13px/1.4 var(--mono); }
+.links a { color: var(--meta); text-decoration: none; }
+.links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.tag { font: 12px/1.4 var(--mono); color: var(--meta); }
+
+.writing .year { font: 13px/1.4 var(--mono); color: var(--meta); margin: 24px 0 4px; }
+.writing ul { list-style: none; margin: 0; padding: 0; }
+.writing li a { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; text-decoration: none; color: var(--ink); }
+.writing li a:hover span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.writing li span + span { color: var(--meta); font-size: 13px; white-space: nowrap; }
+
+.ask { display: flex; gap: 8px; align-items: center; border: 1px solid var(--rule); border-radius: 999px; padding: 6px 6px 6px 18px; }
+.ask input { flex: 1; border: 0; outline: 0; font: inherit; color: var(--ink); background: none; min-width: 0; }
+.ask input::placeholder { color: var(--meta); }
+.ask button { border: 0; background: var(--ink); color: #fff; font: 500 14px var(--sans); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
+.ask:focus-within { border-color: var(--ink); }
+
+footer.bottom { padding: 96px 0 56px; font-size: 13px; color: var(--meta); display: flex; gap: 20px; }
+footer.bottom a { color: var(--meta); text-decoration: none; }
+
+.proto-bar { position: fixed; right: 12px; bottom: 12px; font: 12px var(--mono); background: var(--ink); color: #fff; padding: 6px 10px; border-radius: 6px; text-decoration: none; z-index: 9; }
+
+@media (max-width: 700px) {
+  header.top { padding: 32px 0 48px; }
+  .grid3 { grid-template-columns: 1fr !important; }
+}
+.narrow { max-width: 640px; margin-top: 72px; }

@@ -39,8 +39,8 @@ export const EXPERIENCES: Experience[] = [
     title: 'Projects',
     type: 'cards',
     ask: 'Show me your projects.',
-    describe: 'An overview of all the projects that Bernat has built or worked on: MAAT, gcontext, BJJGym, IndoEuroMap. Also his portfolio, his GitHub, and open source work.',
-    followUps: ['maat', 'gcontext'],
+    describe: 'An overview of all the projects that Bernat has built or worked on: gcontext, show-context, context-health, MAAT, BJJGym, IndoEuroMap. Also his portfolio, his GitHub, his open source tools, and "what have you built".',
+    followUps: ['showcontext', 'contexthealth'],
   },
   {
     id: 'maat',
@@ -65,6 +65,22 @@ export const EXPERIENCES: Experience[] = [
     ask: 'What is gcontext?',
     describe: 'gcontext, Bernat\'s own tool and open source project: what it is (a handbook of plain Markdown files for a coding agent, and a gateway that reads a session and proposes changes), what it is not (not RAG, not a vector database, not a graph), its history since March 2026, its status, and how to try it.',
     followUps: ['memory', 'articles'],
+  },
+  {
+    id: 'showcontext',
+    title: 'show-context',
+    type: 'text',
+    ask: 'What is show-context?',
+    describe: 'show-context, Bernat\'s open source tool (npx show-context): it opens one local page that shows what fills the context window of a Claude Code session, every file, search, MCP result, skill and web page it read, sized by tokens, and where each sentence of an answer came from. Questions about context windows, token use, what an agent read, and tracing answers to sources.',
+    followUps: ['contexthealth', 'gcontext'],
+  },
+  {
+    id: 'contexthealth',
+    title: 'context-health',
+    type: 'text',
+    ask: 'What is context-health?',
+    describe: 'context-health, Bernat\'s open source tool: it reads the past agent sessions of a project and gives a health score from 0 to 100 for its agent context, with four questions (can the agent find what it needs, are the files close to the start, did you have to tell the agent, is the start load lean), a map of the context files, and fixes. Questions about checking or scoring a project for AI agents, CLAUDE.md quality, and improving agent context.',
+    followUps: ['showcontext', 'gcontext'],
   },
   {
     id: 'agents',

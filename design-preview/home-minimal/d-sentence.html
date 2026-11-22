@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>D: One sentence</title><link rel="stylesheet" href="base.css">
+<style>
+  /* The three tools live inside one sentence, as equal words. Hover or tap one and its diagram opens under it. */
+  .line { font-size: 22px; line-height: 1.55; color: var(--text); margin: 0; }
+  .line button { all: unset; cursor: pointer; color: var(--ink); font-weight: 500; border-bottom: 1px solid var(--ink); }
+  .line button[aria-expanded="true"] { color: var(--accent); border-color: var(--accent); }
+  .panel { margin-top: 24px; min-height: 230px; }
+  .panel article { display: none; }
+  .panel article.on { display: block; }
+  .panel pre { margin: 0 0 14px; padding: 16px; background: var(--soft); border-radius: 6px; font: 12px/1.5 var(--mono); color: var(--ink); overflow-x: auto; }
+  .panel pre .m { color: var(--meta); }
+  .panel pre .a { color: var(--accent); }
+  .panel p { margin: 0; font-size: 14px; }
+  .hint { font: 13px var(--mono); color: var(--meta); }
+</style></head>
+<body>
+<div class="col">
+  <div data-part="header"></div>
+
+  <section aria-label="Open source">
+    <p class="line">I build open source tools for the context of AI agents:
+      <button aria-expanded="false" data-k="g">gcontext</button>,
+      <button aria-expanded="false" data-k="s">show-context</button> and
+      <button aria-expanded="false" data-k="h">context-health</button>.</p>
+
+    <div class="panel">
+      <p class="hint on-empty">hover a name</p>
+      <article data-k="g">
+<pre><span class="m">your session</span> ──▶ proposal ──▶ <span class="a">you: yes / no</span> ──▶ handbook/ ──▶ <span class="m">next session</span></pre>
+        <p>A handbook your coding agent reads at the start of each session. After a session it proposes changes. You accept or reject each one.</p>
+        <div class="links"><a href="#">github</a><a href="#">docs</a></div>
+      </article>
+      <article data-k="s">
+<pre><span class="m">one question on Express</span>
+tools   ████████████████  12.0k
+skills  ██████████░░░░░░   7.8k
+mcp     ████████░░░░░░░░   6.4k
+<span class="a">answer  ██░░░░░░░░░░░░░░   1.9k</span></pre>
+        <p>See what fills your Claude Code context window, and where each answer came from.</p>
+        <div class="links"><a href="https://github.com/bernatsampera/show-context">github</a><a href="#">npx show-context</a></div>
+      </article>
+      <article data-k="h">
+<pre><span class="a">76</span><span class="m"> / 100  mixed</span>
+● finds what it needs?   2 missed    ● had to tell it?    3 rules
+● files close to start?  yes         ● start load lean?   2.9k tok</pre>
+        <p>Run it in a project and see how its agent context is placed and used: one score and four questions.</p>
+        <div class="links"><a href="#">github</a><a href="#">demo</a></div>
+      </article>
+    </div>
+  </section>
+
+  <div data-part="ask"></div>
+  <div data-part="writing"></div>
+  <div data-part="footer"></div>
+</div>
+<script src="shared.js"></script>
+<script>
+  const btns = document.querySelectorAll('.line button');
+  const hint = document.querySelector('.hint');
+  function show(k) {
+    btns.forEach((b) => b.setAttribute('aria-expanded', String(b.dataset.k === k)));
+    document.querySelectorAll('.panel article').forEach((a) => a.classList.toggle('on', a.dataset.k === k));
+    hint.style.display = 'none';
+  }
+  btns.forEach((b) => { b.addEventListener('mouseenter', () => show(b.dataset.k)); b.addEventListener('click', () => show(b.dataset.k)); });
+</script>
+</body></html>

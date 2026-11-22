@@ -1,25 +1,25 @@
 /* SamperaLabs design tokens.
-   Layout, type scale, spacing and radii are measured from https://ustinov.design/.
-   Palette rules are ours: white, grays, black, and one blue accent.
+   2026-11-22 minimal redesign: stone grays, Geist with Geist Mono for labels, a smaller type scale, no blue.
+   Approved prototype: design-preview/home-minimal/ (artifact "Minimal Home Options"). Spacing and radii are unchanged.
    Source of truth: design-preview/design-system/tokens.css and DESIGN.md.
    Approved pages: design-preview/design-system/clean/index.html and clean/maat.html. */
 
 :root {
-  --site-header-h: 88px;
+  --site-header-h: 96px;
   /* ---------- Type ---------- */
   /* Geist stands in for PP Neue Montreal (the reference face, a paid licence).
      To switch, change --font-sans only. */
   --font-sans: 'Geist Variable', 'Geist', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   --weight-regular: 400;   /* reading text */
   --weight-medium: 500;    /* headings, names, buttons */
 
   /* size / line-height / tracking */
-  --type-display: 56px;    --leading-display: 62px;    --tracking-display: -1.2px;  /* hero, part opener */
-  --type-title: 48px;      --leading-title: 54px;      --tracking-title: -1px;      /* page title (story overview) */
-  --type-section: 42px;    --leading-section: 48px;    --tracking-section: -.8px;   /* home section titles */
-  --type-card-title: 38px; --leading-card-title: 44px; --tracking-card-title: -.8px; /* chapter card title */
-  --type-heading: 21px;    --leading-heading: 27px;    --tracking-heading: -.3px;   /* card and part names */
+  --type-display: 34px;    --leading-display: 40px;    --tracking-display: -.6px;   /* hero, part opener */
+  --type-title: 30px;      --leading-title: 36px;      --tracking-title: -.5px;     /* page title (story overview) */
+  --type-section: 24px;    --leading-section: 30px;    --tracking-section: -.3px;   /* home section titles */
+  --type-card-title: 26px; --leading-card-title: 32px; --tracking-card-title: -.4px; /* chapter card title */
+  --type-heading: 17px;    --leading-heading: 24px;    --tracking-heading: 0;       /* card and part names */
   --type-lede: 17px;       --leading-lede: 27px;
   --type-body: 16px;       --leading-body: 26px;
   --type-ui: 15px;         --leading-ui: 20px;          /* buttons, links */
@@ -28,23 +28,23 @@
   --type-micro: 12px;      --leading-micro: 16px;       /* timeline ruler */
 
   /* Phone (max-width 719px for the story, 809px for the site) */
-  --type-display-phone: 30px;    --leading-display-phone: 34px;
-  --type-section-phone: 28px;    --leading-section-phone: 34px;
-  --type-card-title-phone: 26px; --leading-card-title-phone: 32px;
+  --type-display-phone: 26px;    --leading-display-phone: 32px;
+  --type-section-phone: 22px;    --leading-section-phone: 28px;
+  --type-card-title-phone: 22px; --leading-card-title-phone: 28px;
 
   /* ---------- Color ---------- */
   /* Neutrals, light to dark. Each step has one job. */
   --color-paper: #FFFFFF;       /* page ground, cards */
-  --color-band: #FAFAFB;        /* home section bands */
-  --color-canvas: #F2F2F4;      /* timeline panel, the full-screen part view */
-  --color-panel: #F6F6F8;       /* quiet panel inside a white card ("What I learned") */
-  --color-rule-soft: #ECECEF;   /* faint grid lines */
-  --color-rule: #E2E2E6;        /* hairlines, card and pill borders */
-  --color-mist: #9A9AA1;        /* decorative only: dotted future lines. Never text. */
-  --color-faint: #8E8E95;       /* large display text only (24px and up): 3.2:1 on white */
-  --color-slate: #5F5F67;       /* dates, labels, counts: 6.3:1 on white, 5.6:1 on canvas */
-  --color-graphite: #3C3C43;    /* reading text: 10.4:1 on white */
-  --color-ink: #14141A;         /* titles, solid buttons, lines that carry meaning */
+  --color-band: #FAFAF9;        /* home section bands */
+  --color-canvas: #F5F5F4;      /* timeline panel, the full-screen part view */
+  --color-panel: #F5F5F4;       /* quiet panel inside a white card ("What I learned") */
+  --color-rule-soft: #F0EFEE;   /* faint grid lines */
+  --color-rule: #E7E5E4;        /* hairlines, card and pill borders */
+  --color-mist: #A8A29E;        /* decorative only: dotted future lines. Never text. */
+  --color-faint: #8F8984;       /* large display text only (24px and up): 3.2:1 on white */
+  --color-slate: #78716C;       /* dates, labels, counts: 6.3:1 on white, 5.6:1 on canvas */
+  --color-graphite: #44403C;    /* reading text: 10.4:1 on white */
+  --color-ink: #1C1917;         /* titles, solid buttons, lines that carry meaning */
 
   /* Night: only the lower section of the home page. Never behind reading cards. */
   --color-night: #0B0B0D;
@@ -54,10 +54,10 @@
   --color-night-body: #D4D4D8;
   --color-night-soft: #A1A1AA;
 
-  /* One accent. It means "now" (marker, Now line) and links. Not orange. */
-  --color-accent: #1D5BFF;          /* 5.3:1 on white */
-  --color-accent-night: #7FA2FF;    /* links on night */
-  --color-accent-wash: rgba(29, 91, 255, .12);
+  /* No blue since the 2026-11-22 redesign: the accent is ink. Links read by underline, "now" by weight. */
+  --color-accent: #1C1917;
+  --color-accent-night: #F5F5F4;
+  --color-accent-wash: rgba(28, 25, 23, .08);
 
   /* ---------- Space ---------- */
   --space-1: 4px;
@@ -119,5 +119,5 @@
 }
 
 @media (max-width: 809px) {
-  :root { --site-header-h: 80px; }
+  :root { --site-header-h: 72px; }
 }

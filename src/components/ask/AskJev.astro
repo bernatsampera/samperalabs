@@ -9,6 +9,14 @@ import { SHARED } from '../../lib/ask/content';
 import { EXPERIENCES, LANDING_QUESTIONS, LANDING_LABELS, getExperience } from '../../lib/ask/experiences';
 
 import {getAnswerContent} from '../../lib/ask/publicContent';
+export interface Props {
+  /** stage: the old full-screen landing, the field fixed at the bottom. inline: the 2026-11-22 home, the field in the page under the projects. */
+  layout?: 'stage' | 'inline';
+  /** inline only: the small line above the field. */
+  hint?: string;
+}
+const {layout = 'stage', hint} = Astro.props;
+const inline = layout === 'inline';
 const data = {
   content: await getAnswerContent(),
   shared: SHARED,
@@ -23,9 +31,11 @@ const data = {
 };
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
 ---
-<div class="ask" data-ask data-state="landing">
+<div class:list={["ask", {inline}]} data-ask data-state="landing">
   <div class="ask-view">
-    {Astro.slots.has('hello') ? (
+    {inline ? (
+      <div class="ask-intro" data-hello><slot name="hello" /></div>
+    ) : Astro.slots.has('hello') ? (
       <div class="ask-stage" data-hello><slot name="hello" /></div>
     ) : (
     <h1 class="ask-hello" data-hello>
@@ -37,6 +47,7 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
   </div>
 
   <div class="ask-dock" data-dock>
+    {inline && hint && <p class="ask-hint">{hint}</p>}
     <div class="ask-chips" data-chips>
       {data.samples.map((s) => <button type="button" class="pill" data-open={s.id} data-via="sample" data-label={s.ask}>{s.label}</button>)}
     </div>
@@ -66,3 +77,30 @@ const json = JSON.stringify(data).replace(/</g, '\\u003c');
 <script>
   import './ask-client';
 </script>
+
+{inline && (
+  <script>
+    // Inline home: the placeholder types the prepared questions, one at a time.
+    // It stops while the field has focus or text, after the first answer, and for reduced motion.
+    const root = document.querySelector<HTMLElement>('.ask.inline');
+    const input = root?.querySelector<HTMLInputElement>('.ask-input');
+    const raw = document.getElementById('ask-data')?.textContent;
+    if (root && input && raw && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const questions: string[] = JSON.parse(raw).samples.map((s: {ask: string}) => s.ask).filter(Boolean);
+      const rest = input.placeholder;
+      let q = 0, i = 0, del = false;
+      const idle = () => root.dataset.state === 'landing' && document.activeElement !== input && !input.value;
+      const step = () => {
+        if (!idle() || !questions.length) { if (root.dataset.state === 'landing') input.placeholder = rest; setTimeout(step, 500); return; }
+        const s = questions[q];
+        i += del ? -1 : 1;
+        let wait = del ? 28 : 55;
+        input.placeholder = s.slice(0, i) + (del ? '' : '▍');
+        if (!del && i >= s.length) { del = true; wait = 1800; input.placeholder = s; }
+        else if (del && i <= 0) { del = false; q = (q + 1) % questions.length; wait = 400; }
+        setTimeout(step, wait);
+      };
+      setTimeout(step, 900);
+    }
+  </script>
+)}

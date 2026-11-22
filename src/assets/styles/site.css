@@ -4,14 +4,14 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--color-paper);
-  color: var(--color-ink);
   font: var(--weight-regular) var(--type-body)/var(--leading-body) var(--font-sans);
+  color: var(--color-graphite);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 ::selection { background: var(--color-ink); color: var(--color-paper); }
 :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
-h1, h2, h3 { text-wrap: balance; }
+h1, h2, h3 { text-wrap: balance; color: var(--color-ink); }
 img { content-visibility: auto; }
 
 /* One centered column. */
@@ -32,16 +32,22 @@ img { content-visibility: auto; }
 .pill:hover { background: var(--color-rule-soft); }
 .pill.line { border-color: var(--color-rule); }
 .pill.line:hover, .pill[aria-current] { border-color: var(--color-ink); background: transparent; }
-.pill.solid { background: var(--color-ink); color: var(--color-paper); }
-.pill.solid:hover { background: #2A2A31; }
+/* Main action (2026-11-22): light, not black. White, a stone border, ink text; hover warms the ground. */
+.pill.solid { background: var(--color-paper); color: var(--color-ink); border-color: #D6D3D1; box-shadow: 0 1px 2px rgba(28, 25, 23, .05); }
+.pill.solid:hover { background: var(--color-canvas); }
 .pill:focus-visible { border-radius: var(--radius-pill); }
 
-/* Links: accent, weight 500, a small chevron that moves 3px on hover. */
+/* Links: ink, weight 500, a thin underline that darkens on hover; the small chevron moves 3px. */
 .link {
   display: inline-flex; align-items: center; gap: var(--space-1);
-  color: var(--color-accent); font: var(--weight-medium) var(--type-ui)/var(--leading-ui) var(--font-sans);
-  text-decoration: none;
+  color: var(--color-ink); font: var(--weight-medium) var(--type-ui)/var(--leading-ui) var(--font-sans);
+  text-decoration: underline; text-decoration-color: var(--color-rule); text-underline-offset: 4px;
+  transition: text-decoration-color var(--dur-hover);
 }
+.link:hover { text-decoration-color: var(--color-ink); }
+
+/* Small labels in Geist Mono, as on the home page ("projects"). */
+.label-mono { margin: 0; font: var(--weight-medium) var(--type-meta)/var(--leading-meta) var(--font-mono); color: var(--color-slate); }
 .link .ico { transition: transform var(--dur-hover) var(--ease-out); }
 .link:hover .ico, a:hover .link .ico { transform: translateX(3px); }
 

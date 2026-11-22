@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C: Text and screenshots</title><link rel="stylesheet" href="base.css">
+<style>
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .tool { display: flex; flex-direction: column; }
+  .shot { order: -1; display: block; aspect-ratio: 4 / 3; margin-bottom: 18px; border-radius: 6px; border: 1px solid var(--rule);
+    background: var(--soft) top left / cover no-repeat; }
+  .tool p { font-size: 14px; }
+</style></head>
+<body>
+<div class="wide">
+  <div data-part="header"></div>
+
+  <section aria-label="Open source">
+    <h2 class="label">open source</h2>
+    <div class="grid3">
+      <div class="tool">
+        <h3>gcontext</h3>
+        <p>A handbook your coding agent reads at the start of each session. After a session it proposes changes. You accept or reject each one.</p>
+        <div class="links"><a href="#">github</a><a href="#">docs</a></div>
+        <a class="shot" href="#" style="background-image:url(img/gcontext.png)" aria-label="gcontext website (old version)"></a>
+      </div>
+      <div class="tool">
+        <h3>show-context</h3>
+        <p>See what fills your Claude Code context window, and where each answer came from.</p>
+        <div class="links"><a href="https://github.com/bernatsampera/show-context">github</a><a href="#">npx show-context</a></div>
+        <a class="shot" href="#" style="background-image:url(img/show-context.png)" aria-label="show-context page"></a>
+      </div>
+      <div class="tool">
+        <h3>context-health</h3>
+        <p>Run it in a project and see how its agent context is placed and used: one score and four questions.</p>
+        <div class="links"><a href="#">github</a><a href="#">demo</a></div>
+        <a class="shot" href="#" style="background-image:url(img/context-health.png)" aria-label="context-health report"></a>
+      </div>
+    </div>
+  </section>
+  <div class="narrow">
+  <div data-part="ask"></div>
+  <div data-part="writing"></div>
+  <div data-part="footer"></div>
+  </div>
+</div>
+<script src="shared.js"></script>
+</body></html>

@@ -1,4 +1,6 @@
 // Prepared answers and shared project cards. Bernat owns the source ideas.
+// The project names, lines, links and images come from src/lib/projects.ts (one place for the whole site).
+import {PROJECTS, type ProjectId} from '../projects';
 // Each answer gives a direct introduction and a next action.
 
 /** A card opens one of three things: a story (door), an external site, or another answer. */
@@ -33,16 +35,20 @@ export const SHARED = {
 };
 
 
-// The story pages (src/pages/maat.astro, src/pages/gcontext.astro).
-const MAAT_STORY = '/maat';
-const GCONTEXT_STORY = '/gcontext';
-
 /** The project cards, shared by the answers and the home page. The key `memory` is the gcontext story card (the home page reads it by that name). */
+/** A Jev answer card from the shared project data. A project with a story page (door) opens it; the others open their site. */
+const card = (id: ProjectId): Card => {
+  const p: {name: string; line: string; href: string; image: string; alt: string; door?: string} = PROJECTS[id];
+  return p.door ? {title: p.name, line: p.line, image: p.image, alt: p.alt, door: p.door} : {title: p.name, line: p.line, image: p.image, alt: p.alt, href: p.href};
+};
+
 export const PROJECT_CARDS = {
-  maat: { title: 'MAAT', line: 'I bring AI into a company that makes software for martial arts gyms.', image: '/images/ask/maat.jpg', alt: 'A MAAT screen that turns a schedule picture into classes', door: MAAT_STORY },
-  memory: { title: 'gcontext', line: 'My own project. A memory for AI agents, in plain files.', image: '/images/ask/gcontext.png', alt: 'The gcontext website', door: GCONTEXT_STORY },
-  bjjgym: { title: 'BJJGym', line: 'Find a Brazilian jiu-jitsu gym wherever you travel.', image: '/images/ask/bjjgym.webp', alt: 'The BJJGym map of gyms in New York', href: 'https://bjjgym.com' },
-  indoeuromap: { title: 'IndoEuroMap', line: 'An early map of how multicultural a place is.', image: '/images/ask/indoeuromap.png', alt: 'The IndoEuroMap home page', href: 'https://indoeuromap.com' },
+  maat: card('maat'),
+  memory: card('gcontext'),
+  showcontext: card('showcontext'),
+  contexthealth: card('contexthealth'),
+  bjjgym: card('bjjgym'),
+  indoeuromap: card('indoeuromap'),
 } satisfies Record<string, Card>;
 
 export const CONTENT: Record<string, AnswerContent> = {
@@ -65,8 +71,8 @@ export const CONTENT: Record<string, AnswerContent> = {
   projects: {
     title: 'My work',
     blocks: [
-      {kind: 'text', paragraphs: ['Start with MAAT for AI in a company, or gcontext for memory between agent sessions. My side projects include BJJGym and IndoEuroMap.']},
-      {kind: 'cards', cards: [PROJECT_CARDS.maat, PROJECT_CARDS.memory]},
+      {kind: 'text', paragraphs: ['My projects are about how AI agents store and find information. gcontext gives an agent a handbook, show-context shows what an agent read, and context-health checks how a project is set up for agents.', 'At work, I build AI agents at MAAT. My side projects include BJJGym and IndoEuroMap.']},
+      {kind: 'cards', cards: [PROJECT_CARDS.memory, PROJECT_CARDS.showcontext, PROJECT_CARDS.contexthealth]},
     ],
     action: {label: 'Explore all projects', href: '/work'},
   },
@@ -76,7 +82,7 @@ export const CONTENT: Record<string, AnswerContent> = {
       {kind: 'text', paragraphs: [PROJECT_CARDS.maat.line, 'I build AI tools for the team and for gym owners.']},
       {kind: 'text', heading: 'One example', paragraphs: ['The MAAT Admin Agent lets gym owners ask questions about their gym data. Other work includes a schedule import tool and a shared handbook for the team.']},
     ],
-    action: {label: 'Explore the MAAT project', href: PROJECT_CARDS.maat.door},
+    action: {label: 'Explore the MAAT project', href: PROJECTS.maat.door},
   },
   memory: {
     title: 'Why agents forget',
@@ -93,7 +99,7 @@ export const CONTENT: Record<string, AnswerContent> = {
       {kind: 'text', heading: 'How it works', paragraphs: ['After a session, it proposes changes to the handbook. I review each change before it becomes part of the project knowledge.']},
       {kind: 'text', heading: 'The open question', paragraphs: ['How little work can a person do while keeping that handbook small and current? That is the problem I am working on.']},
     ],
-    action: {label: 'Explore gcontext', href: PROJECT_CARDS.memory.door},
+    action: {label: 'Explore gcontext', href: PROJECTS.gcontext.door},
   },
   agents: {
     title: 'How I build AI agents',
@@ -143,12 +149,30 @@ export const CONTENT: Record<string, AnswerContent> = {
       {kind: 'text', paragraphs: [PROJECT_CARDS.bjjgym.line]},
       {kind: 'text', heading: 'The idea', paragraphs: ['I train Brazilian jiu-jitsu. BJJGym helps people find a place to train when they travel.']},
     ],
-    action: {label: 'Visit BJJGym', href: PROJECT_CARDS.bjjgym.href},
+    action: {label: 'Visit BJJGym', href: PROJECTS.bjjgym.href},
   },
   indoeuromap: {
     title: PROJECT_CARDS.indoeuromap.title,
     blocks: [{kind: 'text', paragraphs: [PROJECT_CARDS.indoeuromap.line]}],
-    action: {label: 'Visit IndoEuroMap', href: PROJECT_CARDS.indoeuromap.href},
+    action: {label: 'Visit IndoEuroMap', href: PROJECTS.indoeuromap.href},
+  },
+  showcontext: {
+    title: 'show-context',
+    blocks: [
+      {kind: 'text', paragraphs: ['show-context shows what fills the context window of a Claude Code session. It opens one local page with the whole conversation and every file, search, MCP result, skill and web page the session read, sized by real token use.']},
+      {kind: 'text', heading: 'Why I built it', paragraphs: ['I asked Claude Code a simple question about the Express codebase. Before it read a line of code, the session already held 33,003 tokens of tools, skills and MCP instructions. The file reads that answered the question were 1,873 tokens. You cannot see that from the chat.']},
+      {kind: 'text', heading: 'How to try it', paragraphs: ['Run npx show-context inside a Claude Code session. You can also select a sentence in an answer and see the exact lines it came from.']},
+    ],
+    action: {label: 'Open show-context on GitHub', href: PROJECTS.showcontext.href},
+  },
+  contexthealth: {
+    title: 'context-health',
+    blocks: [
+      {kind: 'text', paragraphs: ['context-health reads the past agent sessions of a project and shows how well its context works: one score from 0 to 100 and four questions.']},
+      {kind: 'text', heading: 'The four questions', paragraphs: ['Can the agent find what it needs? Are the needed files close to the start? Did you have to tell the agent something it should have known? Is the start load lean?']},
+      {kind: 'text', heading: 'Then it helps you fix it', paragraphs: ['It lists the fixes that cover the most needs. context-health fix starts an agent with those fixes, and you accept each edit.']},
+    ],
+    action: {label: 'Open context-health on GitHub', href: PROJECTS.contexthealth.href},
   },
   contact: {
     title: 'Contact me',

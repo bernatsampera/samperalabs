@@ -29,3 +29,76 @@ export const selectedProjects = [
     solution: 'Store knowledge, connections, and procedures in plain files that agents can load and update through MCP.',
   },
 ] as const;
+
+// ---------- Project cards (2026-11-22) ----------
+// Every project on the site, defined once. The home cards, the /work page and the Jev answer cards all read from here.
+// Bernat picks the projects, their order and their words. Change a line here and it changes everywhere.
+
+export type Project = {
+  name: string;
+  /** One plain sentence: what it does, for someone who does not code. */
+  line: string;
+  /** Where the card goes. External sites open in a new tab. */
+  href: string;
+  /** Short name of the destination, for screen readers ("opens GitHub"). */
+  where: string;
+  /** A screenshot for the larger Jev answer cards. */
+  image: string;
+  alt: string;
+  /** A story page on this site, when there is one (/maat, /gcontext). */
+  door?: string;
+  /** The picture on the /work card, when it differs from image (a logo). */
+  thumb?: string;
+  /** contain: show the whole picture centred on its own colour (logos). Default: cover from the top left (screenshots). */
+  thumbFit?: 'cover' | 'contain';
+  thumbBg?: string;
+};
+
+export const PROJECTS = {
+  gcontext: {
+    name: 'gcontext',
+    line: 'A handbook your AI agent reads before it starts, so it remembers your project. You approve every change.',
+    href: '/gcontext', where: 'the gcontext story',
+    image: '/images/ask/gcontext.png', alt: 'The gcontext website',
+    door: '/gcontext',
+  },
+  showcontext: {
+    name: 'show-context',
+    line: 'Shows everything your AI agent read before it answered, and how much space each part took.',
+    href: 'https://github.com/bernatsampera/show-context', where: 'GitHub',
+    image: '/images/ask/show-context.png', alt: 'The show-context page: what loaded at session start and each read, sized by tokens',
+  },
+  contexthealth: {
+    name: 'context-health',
+    line: 'Scores how well a project is set up for AI agents, and tells you what to fix.',
+    href: 'https://github.com/bernatsampera/context-health', where: 'GitHub',
+    image: '/images/ask/context-health.png', alt: 'A context-health report: a score of 76, four questions and a map of context files',
+  },
+  maat: {
+    name: 'MAAT',
+    line: 'I bring AI into a company that makes software for martial arts gyms.',
+    href: '/maat', where: 'the MAAT story',
+    image: '/images/ask/maat.jpg', alt: 'A MAAT screen that turns a schedule picture into classes',
+    door: '/maat',
+    thumb: '/images/ask/maat-logo.png', thumbFit: 'contain', thumbBg: '#000000',
+  },
+  bjjgym: {
+    name: 'BJJGym',
+    line: 'Find a Brazilian jiu-jitsu gym wherever you travel.',
+    href: 'https://bjjgym.com', where: 'bjjgym.com',
+    image: '/images/ask/bjjgym.webp', alt: 'The BJJGym map of gyms in New York',
+  },
+  indoeuromap: {
+    name: 'IndoEuroMap',
+    line: 'An early map of how multicultural a place is.',
+    href: 'https://indoeuromap.com', where: 'indoeuromap.com',
+    image: '/images/ask/indoeuromap.png', alt: 'The IndoEuroMap home page',
+  },
+} satisfies Record<string, Project>;
+
+export type ProjectId = keyof typeof PROJECTS;
+
+/** Every project, in the order the home page and /work show them. One list for both pages. */
+export const PROJECT_ORDER: ProjectId[] = ['gcontext', 'showcontext', 'contexthealth', 'maat', 'bjjgym', 'indoeuromap'];
+export const HOME_PROJECTS = PROJECT_ORDER;
+export const WORK_PROJECTS = PROJECT_ORDER;

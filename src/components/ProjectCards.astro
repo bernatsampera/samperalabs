@@ -1,0 +1,59 @@
+---
+// The small project cards (2026-11-22 design): name, a thin arrow, one gray line. Data: src/lib/projects.ts.
+// Used on the home page and on /work, both with pictures. Hover only warms the ground and nudges the arrow; the border never changes.
+import {PROJECTS, type Project, type ProjectId} from '~/lib/projects';
+
+export interface Props {
+  ids: ProjectId[];
+  /** Columns on a wide screen. Default: one per card, up to three. */
+  columns?: number;
+  /** Show a picture on top of each card (home and /work). */
+  images?: boolean;
+}
+const {ids, columns = Math.min(3, ids.length), images = false} = Astro.props;
+const cards = ids.map((id) => PROJECTS[id] as Project);
+---
+<div class="project-cards" style={`--cols: ${columns}`}>
+  {cards.map((p) => {
+    const external = p.href.startsWith('http');
+    return (
+      <a class="project-card" href={p.href} {...(external ? {target: '_blank', rel: 'noopener'} : {})} aria-label={`${p.name}, opens ${p.where}`}>
+        {images && (
+          <span class="pic" style={p.thumbBg ? `background: ${p.thumbBg}` : undefined}>
+            <img src={p.thumb ?? p.image} alt="" loading="lazy" decoding="async" class:list={[p.thumbFit === 'contain' ? 'contain' : 'cover']} />
+          </span>
+        )}
+        <span class="text">
+          <span class="head">
+            <span class="name">{p.name}</span>
+            <svg class="go" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l5-5M4.5 3.5h4v4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </span>
+          <span class="line">{p.line}</span>
+        </span>
+      </a>
+    );
+  })}
+</div>
+
+<style>
+  .project-cards { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 16px; }
+  /* A square card that fills its column: the picture takes the free height, the name and one line sit under it. */
+  .project-card { aspect-ratio: 1 / 1; display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 16px; border: 1px solid var(--color-rule); border-radius: var(--radius-media);
+    color: inherit; text-decoration: none; transition: background-color .15s; }
+  .project-card:hover { background: var(--color-canvas); }
+  /* The picture sits inside the card padding, so the card keeps one border and one radius. */
+  .pic { flex: 1 1 0; min-height: 0; display: block; width: 100%; overflow: hidden; border-radius: 6px; border: 1px solid var(--color-rule-soft); background: var(--color-canvas); }
+  .pic img { display: block; width: 100%; height: 100%; }
+  .pic img.cover { object-fit: cover; object-position: top left; }
+  .pic img.contain { object-fit: contain; }
+  /* Room for the name and three lines, so the pictures in a row line up. */
+  .text { flex: none; min-width: 0; min-height: 82px; display: flex; flex-direction: column; gap: 4px; padding-inline: 2px; }
+  .head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .name { color: var(--color-ink); font-size: 15px; line-height: 20px; font-weight: var(--weight-medium); }
+  .line { font-size: 13px; line-height: 1.45; color: var(--color-slate); }
+  .go { flex: none; color: var(--color-slate); transition: transform .15s, color .15s; }
+  .project-card:hover .go { color: var(--color-ink); transform: translate(1px, -1px); }
+  /* Phone: two squares per row would be too small for the text, so one card per row, not square. */
+  @media (max-width: 809px) { .project-cards { grid-template-columns: 1fr; gap: 14px; } .project-card { aspect-ratio: auto; } .pic { flex: none; aspect-ratio: 16 / 9; } }
+  @media (prefers-reduced-motion: reduce) { .project-card:hover .go { transform: none; } }
+</style>
