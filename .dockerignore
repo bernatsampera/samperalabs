@@ -28,6 +28,9 @@ scripts
 src/docs
 src/editorial/drafts/*
 !src/editorial/drafts/maat-brain.md
+# Draft files that design-preview pages and src/lib/maatBrainDraft.ts import at build time.
+!src/editorial/drafts/maat-brain-comic.png
+!src/editorial/drafts/gcontext-evolution
 
 *.log
 *.sqlite
