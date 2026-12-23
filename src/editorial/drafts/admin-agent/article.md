@@ -12,6 +12,8 @@ I drive the Admin Agent project at MAAT, and I own its AI infrastructure and bac
 
 The version described here is read only. We tested it on a seeded gym and with internal users. Customer access is scheduled to start on 5 November 2026.
 
+*Update, December 2026: the agent is now live for all MAAT gyms, around 600, and it can also write, not only read.*
+
 ## Using MCP-style actions to access the MAAT backend API
 
 The agent never reads the database. It calls the same backend API that the MAAT Admin Dashboard uses, with the owner's own session. The backend stays the only authority on data and access, so the agent needs no separate access rules.
