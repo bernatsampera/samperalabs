@@ -8,8 +8,9 @@ import ProjectCards from '~/components/ProjectCards.astro';
 import {HOME_PROJECTS} from '~/lib/projects';
 
 const metadata = {
-  title: 'Bernat Sampera',
-  description: 'Researching how AI agents should store and retrieve information. Building AI agents at MAAT.',
+  title: 'Bernat Sampera, AI engineer',
+  ignoreTitleTemplate: true,
+  description: 'AI engineer. I build AI agents and the shared knowledge that lets people and agents work together inside a real company.',
 };
 
 ---
@@ -21,8 +22,8 @@ const metadata = {
     <AskJev layout="inline" hint="Ask anything about me or what I'm working on">
       <div slot="hello">
         <section class="intro" aria-labelledby="home-title">
-          <h1 id="home-title">Researching how AI agents should store and retrieve information.</h1>
-          <p>Building AI agents at <a href="/maat">MAAT <span aria-hidden="true">↗</span></a>, and an AI based knowledge system to share information across many teams and stakeholders.</p>
+          <h1 id="home-title">AI engineer. I build AI agents and the shared knowledge that lets people and agents work together inside a real company.</h1>
+          <p>I do this at <a href="/maat">MAAT <span aria-hidden="true">↗</span></a>, and I research how AI agents should store and retrieve information.</p>
         </section>
 
         <section aria-labelledby="projects-title">

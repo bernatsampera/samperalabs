@@ -11,7 +11,7 @@ metadata:
   title:
     default: Bernat Sampera
     template: '%s — Bernat Sampera'
-  description: 'Builder and writer at the intersection of AI and software.'
+  description: 'AI engineer. I build AI agents and the shared knowledge that lets people and agents work together inside a real company.'
   robots:
     index: true
     follow: true

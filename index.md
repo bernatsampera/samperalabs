@@ -1,5 +1,7 @@
 # SamperaLabs navigation
 
+- [src/pages/contact.astro](src/pages/contact.astro): Redirects the contact route to the contact section of the About page.
+
 - [src/pages/design-preview/gcontext-journey.astro](src/pages/design-preview/gcontext-journey.astro): Local gcontext exploration preview in the shared MAAT journey layout.
 - [src/pages/design-preview/gcontext-article.astro](src/pages/design-preview/gcontext-article.astro): Local reading preview for the twelve gcontext article drafts.
 - [src/editorial/drafts/gcontext-evolution/journey.ts](src/editorial/drafts/gcontext-evolution/journey.ts): Six connected steps, six optional experiments, and article return points for the gcontext narrative.

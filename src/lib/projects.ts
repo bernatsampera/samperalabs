@@ -57,7 +57,7 @@ export type Project = {
 export const PROJECTS = {
   gcontext: {
     name: 'gcontext',
-    line: 'A handbook your AI agent reads before it starts, so it remembers your project. You approve every change.',
+    line: 'A handbook your AI agent reads before it starts. It grows after each session, shows what a session read, and scores how well your project is set up.',
     href: '/gcontext', where: 'the gcontext story',
     image: '/images/ask/gcontext.png', alt: 'The gcontext website',
     door: '/gcontext',
@@ -76,11 +76,17 @@ export const PROJECTS = {
   },
   maat: {
     name: 'MAAT',
-    line: 'I bring AI into a company that makes software for martial arts gyms.',
+    line: 'I build the AI of a company that makes software for martial arts gyms: an agent that is live for all its gyms, around 600, and the shared knowledge of the company.',
     href: '/maat', where: 'the MAAT story',
     image: '/images/ask/maat.jpg', alt: 'A MAAT screen that turns a schedule picture into classes',
     door: '/maat',
     thumb: '/images/ask/maat-logo.png', thumbFit: 'contain', thumbBg: '#000000',
+  },
+  eventdeepresearch: {
+    name: 'event-deep-research',
+    line: 'A research agent that turns the life of a historical figure into a timeline. Open source, 250+ stars.',
+    href: 'https://github.com/bernatsampera/event-deep-research', where: 'GitHub',
+    image: '/images/ask/event-deep-research.png', alt: 'The event-deep-research repository on GitHub, with 258 stars',
   },
   bjjgym: {
     name: 'BJJGym',
@@ -99,6 +105,7 @@ export const PROJECTS = {
 export type ProjectId = keyof typeof PROJECTS;
 
 /** Every project, in the order the home page and /work show them. One list for both pages. */
-export const PROJECT_ORDER: ProjectId[] = ['gcontext', 'showcontext', 'contexthealth', 'maat', 'bjjgym', 'indoeuromap'];
+// show-context and context-health are parts of gcontext now. Their entries stay above for the Jev answer cards.
+export const PROJECT_ORDER: ProjectId[] = ['gcontext', 'maat', 'eventdeepresearch', 'bjjgym', 'indoeuromap'];
 export const HOME_PROJECTS = PROJECT_ORDER;
 export const WORK_PROJECTS = PROJECT_ORDER;
