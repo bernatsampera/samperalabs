@@ -58,7 +58,8 @@ export const PROJECTS = {
   gcontext: {
     name: 'gcontext',
     line: 'A handbook your AI agent reads before it starts. It grows after each session, shows what a session read, and scores how well your project is set up.',
-    href: '/gcontext', where: 'the gcontext story',
+    // The card opens the product site until the page on this site is rebuilt (2026-12-24). The ask box still uses door.
+    href: 'https://gcontext.ai', where: 'gcontext.ai',
     image: '/images/ask/gcontext.png', alt: 'The gcontext website',
     door: '/gcontext',
   },
@@ -77,7 +78,8 @@ export const PROJECTS = {
   maat: {
     name: 'MAAT',
     line: 'I build the AI of a company that makes software for martial arts gyms: an agent that is live for all its gyms, around 600, and the shared knowledge of the company.',
-    href: '/maat', where: 'the MAAT story',
+    // The card opens the Admin Agent article until the page on this site is rebuilt (2026-12-24). The ask box still uses door.
+    href: '/posts/how-we-built-the-maat-admin-agent', where: 'the Admin Agent article',
     image: '/images/ask/maat.jpg', alt: 'A MAAT screen that turns a schedule picture into classes',
     door: '/maat',
     thumb: '/images/ask/maat-logo.png', thumbFit: 'contain', thumbBg: '#000000',
